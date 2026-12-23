@@ -1,0 +1,13 @@
+- name: My First Playbook
+  hosts: local
+  tasks:
+    - name: Create a directory
+      ansible.builtin.file:
+        path: /tmp/ansible-test
+        state: directory
+        mode: "0755"
+
+    - name: Write a file into it
+      ansible.builtin.copy:
+        dest: /tmp/ansible-test/hello.txt
+        content: "Managed by Ansible\n"
